@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freehand-mini"
+version = "0.1.0"
+description = "A minimal ~200-line Bitter Lesson agent harness (bash + self-managed transcript.json + live meter) with an A/B benchmark against over-engineered harnesses."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["litellm>=1.50.0"]
+plot = ["matplotlib>=3.8.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+freehand-mini = "freehand_mini.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+freehand_mini = ["prompt.md"]
